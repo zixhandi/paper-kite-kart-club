@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Kite Kart Club — a harbour-meadow kart racer</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #17301f;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    overflow: hidden;
+  }
+  #stage { position: relative; width: min(100vw, 160vh); line-height: 0; }
+  #game { width: 100%; height: auto; display: block; border-radius: 6px; touch-action: none; }
+  .bar {
+    position: absolute; left: 0; right: 0; bottom: 10px;
+    display: flex; justify-content: center; gap: 10px; line-height: normal;
+    pointer-events: none;
+  }
+  .bar button {
+    pointer-events: auto; cursor: pointer;
+    font: bold 16px "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    color: #17301f; background: #ffd166;
+    border: 2px solid #b8860b; border-radius: 999px;
+    padding: 9px 20px; box-shadow: 0 3px 10px rgba(0,0,0,.35);
+  }
+  .bar button:hover:not(:disabled) { background: #ffdf8e; }
+  .bar button:active:not(:disabled) { transform: translateY(1px); }
+  .bar button:disabled { opacity: .55; cursor: default; }
+  #btn-start, #btn-restart { font-size: 20px; padding: 12px 34px; background: #7bf59a; border-color: #2f8f4e; }
+  body.shot .bar { display: none; }
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Paper Kite Kart Club kart racing game">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div class="bar">
+    <button id="btn-start" type="button">🏁 Start Race</button>
+    <button id="btn-item" type="button" style="display:none">🎁 No item yet</button>
+    <button id="btn-pause" type="button" style="display:none">⏸ Pause</button>
+    <button id="btn-restart" type="button" style="display:none">🔁 Race Again</button>
+    <button id="btn-sound" type="button">🔊 Sound on</button>
+  </div>
+</div>
+<script src="src/track.js"></script>
+<script src="src/sim.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
